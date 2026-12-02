@@ -290,6 +290,7 @@ pauseButton.textContent = "Pause";
 
     nearest.frozen = true;
     nearest.freezeTime = performance.now() / 1000;
+    playSound(750, 0.25, "triangle");
 
     score += 100;
     freezeCooldown = 0.4;
