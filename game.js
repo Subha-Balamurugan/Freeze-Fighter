@@ -6,6 +6,7 @@
   const ctx = canvas.getContext("2d");
   const overlay = document.getElementById("game-overlay");
   const startButton = document.getElementById("start-button");
+  const pauseButton = document.getElementById("pause-button");
   const overlayIcon = document.getElementById("overlay-icon");
   const overlayEyebrow = document.getElementById("overlay-eyebrow");
   const overlayTitle = document.getElementById("overlay-title");
@@ -63,6 +64,7 @@
   ];
 
   let state = "ready";
+  let isPaused = false;
   let levelIndex = 0;
   let score = 0;
   let timeLeft = LEVEL_TIME;
@@ -199,7 +201,8 @@
 
       makeLevel(levelIndex);
     }
-
+isPaused = false;
+pauseButton.textContent = "Pause";
     state = "playing";
     overlay.hidden = true;
 
@@ -304,7 +307,7 @@
   }
 
   function update(dt, now) {
-    if (state !== "playing") return;
+    if (state !== "playing" || isPaused) return;
 
     timeLeft -= dt;
 
@@ -768,6 +771,17 @@
   // BUTTON AND KEYBOARD CONTROLS
 
   startButton.addEventListener("click", startGame);
+  pauseButton.addEventListener("click", () => {
+  if (state !== "playing") return;
+
+  isPaused = !isPaused;
+
+  pauseButton.textContent = isPaused ? "Resume" : "Pause";
+
+  if (isPaused) {
+    keys.clear();
+  }
+});
 
   window.addEventListener("keydown", (event) => {
     const key = event.key.length === 1
