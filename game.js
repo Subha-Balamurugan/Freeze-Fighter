@@ -68,6 +68,7 @@ function stopBackgroundMusic() {
   const scoreValue = document.getElementById("score-value");
   const timerValue = document.getElementById("timer-value");
   const targetsValue = document.getElementById("targets-value");
+  const progressFill = document.getElementById("progress-fill");
   const livesValue = document.getElementById("lives-value");
   const hintText = document.getElementById("hint-text");
 
@@ -180,6 +181,9 @@ function stopBackgroundMusic() {
       : levelData[0].enemies.length;
 
     targetsValue.textContent = `${frozen} / ${total}`;
+
+    const progress = total > 0 ? (frozen / total) * 100 : 0;
+progressFill.style.width = `${progress}%`;
 
     livesValue.textContent = "♥ ".repeat(lives).trim();
 
