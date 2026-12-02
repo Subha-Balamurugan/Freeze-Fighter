@@ -60,6 +60,7 @@ function stopBackgroundMusic() {
   const soundButton = document.getElementById("sound-button");
   const restartButton = document.getElementById("restart-button");
   const helpButton = document.getElementById("help-button");
+  const countdownDisplay = document.getElementById("countdown-display");
   const overlayIcon = document.getElementById("overlay-icon");
   const overlayEyebrow = document.getElementById("overlay-eyebrow");
   const overlayTitle = document.getElementById("overlay-title");
@@ -119,6 +120,7 @@ function stopBackgroundMusic() {
 
   let state = "ready";
   let isPaused = false;
+  let countdownInterval = null;
   let levelIndex = 0;
   let score = 0;
   let timeLeft = LEVEL_TIME;
@@ -244,7 +246,49 @@ progressFill.style.width = `${progress}%`;
 
       overlay.hidden = false;
     }
+function startCountdown() {
+  let count = 3;
 
+  countdownDisplay.hidden = false;
+  countdownDisplay.textContent = count;
+
+  const countdownElements = [
+    overlayIcon,
+    overlayEyebrow,
+    overlayTitle,
+    overlayCopy,
+    startButton
+  ];
+
+  countdownElements.forEach((element) => {
+    element.hidden = true;
+  });
+
+  overlay.hidden = false;
+
+  countdownInterval = setInterval(() => {
+    count--;
+
+    if (count > 0) {
+      countdownDisplay.textContent = count;
+    } else {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+
+      countdownDisplay.hidden = true;
+      overlay.hidden = true;
+
+      countdownElements.forEach((element) => {
+        element.hidden = false;
+      });
+
+      isPaused = false;
+      pauseButton.textContent = "Pause";
+      audioContext.resume();
+      startBackgroundMusic();
+    }
+  }, 1000);
+}
   function startGame() {
     if (
       state === "ready" ||
@@ -268,9 +312,10 @@ progressFill.style.width = `${progress}%`;
 isPaused = false;
 pauseButton.textContent = "Pause";
     state = "playing";
-    overlay.hidden = true;
-    audioContext.resume();
-startBackgroundMusic();
+overlay.hidden = true;
+
+audioContext.resume();
+startCountdown();
 
     hintText.textContent = levelIndex === 1
       ? "Two chasers and moving hazards—freeze both, then make your escape."
@@ -382,7 +427,7 @@ startBackgroundMusic();
   }
 
   function update(dt, now) {
-    if (state !== "playing" || isPaused) return;
+    if (state !== "playing" || isPaused || countdownInterval !== null) return;
 
     timeLeft -= dt;
 
