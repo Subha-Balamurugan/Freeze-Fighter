@@ -649,6 +649,9 @@
 
   function drawPlayer() {
     const { x, y, w, h, facing } = player;
+    if (invulnerableTime > 0 && Math.floor(invulnerableTime * 10) % 2 === 0) {
+  ctx.globalAlpha = 0.35;
+}
 
     ctx.fillStyle = "rgba(7, 18, 35, .28)";
     ctx.fillRect(x + 2, y + h - 1, w - 1, 4);
@@ -684,6 +687,7 @@
       7,
       5
     );
+    ctx.globalAlpha = 1;
   }
 
   function drawHazards() {
