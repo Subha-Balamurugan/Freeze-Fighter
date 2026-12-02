@@ -7,8 +7,10 @@
   const overlay = document.getElementById("game-overlay");
   const startButton = document.getElementById("start-button");
   const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  let soundEnabled = true;  
 
 function playSound(frequency, duration, type = "sine") {
+    if (!soundEnabled) return;
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
 
@@ -55,6 +57,7 @@ function stopBackgroundMusic() {
   }
 }
   const pauseButton = document.getElementById("pause-button");
+  const soundButton = document.getElementById("sound-button");
   const overlayIcon = document.getElementById("overlay-icon");
   const overlayEyebrow = document.getElementById("overlay-eyebrow");
   const overlayTitle = document.getElementById("overlay-title");
@@ -274,7 +277,7 @@ startBackgroundMusic();
   }
 
   stopBackgroundMusic();
-    
+
     state = result;
     showOverlay(result);
   }
@@ -833,6 +836,13 @@ startBackgroundMusic();
   // BUTTON AND KEYBOARD CONTROLS
 
   startButton.addEventListener("click", startGame);
+  soundButton.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+
+  soundButton.textContent = soundEnabled
+    ? "Sound: ON"
+    : "Sound: OFF";
+});
   pauseButton.addEventListener("click", () => {
   if (state !== "playing") return;
 
