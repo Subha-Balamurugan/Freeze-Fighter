@@ -238,6 +238,11 @@ pauseButton.textContent = "Pause";
 
   function finishGame(result) {
     if (state !== "playing") return;
+     if (result === "won") {
+    playSound(700, 0.2, "triangle");
+    playSound(900, 0.2, "triangle");
+    playSound(1200, 0.4, "sine");
+  }
 
     state = result;
     showOverlay(result);
