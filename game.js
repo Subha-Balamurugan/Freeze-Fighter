@@ -6,6 +6,27 @@
   const ctx = canvas.getContext("2d");
   const overlay = document.getElementById("game-overlay");
   const startButton = document.getElementById("start-button");
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+function playSound(frequency, duration, type = "sine") {
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = type;
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.15, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioContext.currentTime + duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + duration);
+}
   const pauseButton = document.getElementById("pause-button");
   const overlayIcon = document.getElementById("overlay-icon");
   const overlayEyebrow = document.getElementById("overlay-eyebrow");
@@ -339,6 +360,7 @@ pauseButton.textContent = "Pause";
     ) {
       player.vy = -JUMP_SPEED;
       player.grounded = false;
+      playSound(450, 0.12, "sine");
     }
 
     const previousBottom = player.y + player.h;
