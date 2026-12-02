@@ -1,0 +1,13 @@
+
+# Windows temporary files
+Thumbs.db
+desktop.ini
+
+# macOS temporary files
+.DS_Store
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
