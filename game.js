@@ -27,6 +27,33 @@ function playSound(frequency, duration, type = "sine") {
   oscillator.start();
   oscillator.stop(audioContext.currentTime + duration);
 }
+let musicInterval = null;
+let musicNote = 0;
+
+const musicNotes = [
+  261.63, 329.63, 392.00, 329.63,
+  293.66, 349.23, 440.00, 349.23
+];
+function startBackgroundMusic() {
+  if (musicInterval) return;
+
+  musicNote = 0;
+
+  musicInterval = setInterval(() => {
+    if (state !== "playing" || isPaused) return;
+
+    playSound(musicNotes[musicNote], 0.3, "sine");
+
+    musicNote = (musicNote + 1) % musicNotes.length;
+  }, 350);
+}
+
+function stopBackgroundMusic() {
+  if (musicInterval) {
+    clearInterval(musicInterval);
+    musicInterval = null;
+  }
+}
   const pauseButton = document.getElementById("pause-button");
   const overlayIcon = document.getElementById("overlay-icon");
   const overlayEyebrow = document.getElementById("overlay-eyebrow");
@@ -226,6 +253,8 @@ isPaused = false;
 pauseButton.textContent = "Pause";
     state = "playing";
     overlay.hidden = true;
+    audioContext.resume();
+startBackgroundMusic();
 
     hintText.textContent = levelIndex === 1
       ? "Two chasers and moving hazards—freeze both, then make your escape."
@@ -244,6 +273,8 @@ pauseButton.textContent = "Pause";
     playSound(1200, 0.4, "sine");
   }
 
+  stopBackgroundMusic();
+    
     state = result;
     showOverlay(result);
   }
