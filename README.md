@@ -5,6 +5,18 @@ Freeze Fighter is a small, keyboard-controlled platform game built with HTML, CS
 ## Run it
 
 Open `index.html` in a modern browser. No build step or dependencies are required.
+## Installation and requirements
+
+### Requirements
+- A modern web browser
+- A code editor (optional)
+- No external libraries or dependencies
+
+### Setup
+1. Download or clone the repository.
+2. Open the Freeze Fighter project folder.
+3. Open index.html in your browser.
+4. Start playing using the keyboard controls.
 
 ## Controls
 
