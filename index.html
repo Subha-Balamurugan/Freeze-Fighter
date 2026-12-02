@@ -18,7 +18,7 @@
     </header>
 
     <section class="game-card" aria-label="Freeze Fighter game">
-      <div class="hud" aria-live="polite">
+      <div class="hud" role="status" aria-live="polite" aria-label="Game status">
         <div class="hud-item">
           <span class="hud-label">LEVEL</span>
           <strong id="level-value">1 / 2</strong>
@@ -37,7 +37,7 @@
         </div>
       </div>
 
-      <div class="canvas-wrap">
+      <div class="canvas-wrap" role="region" aria-label="Freeze Fighter gameplay area">
         <canvas id="game-canvas" width="960" height="540" aria-label="Game area">
           Your browser does not support HTML Canvas.
         </canvas>
