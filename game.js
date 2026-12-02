@@ -59,6 +59,7 @@ function stopBackgroundMusic() {
   const pauseButton = document.getElementById("pause-button");
   const soundButton = document.getElementById("sound-button");
   const restartButton = document.getElementById("restart-button");
+  const helpButton = document.getElementById("help-button");
   const overlayIcon = document.getElementById("overlay-icon");
   const overlayEyebrow = document.getElementById("overlay-eyebrow");
   const overlayTitle = document.getElementById("overlay-title");
@@ -185,53 +186,60 @@ function stopBackgroundMusic() {
     timerValue.classList.toggle("time-low", timeLeft <= 15);
   }
 
-  function showOverlay(kind) {
-    const messages = {
-      ready: {
-        icon: "❄",
-        eyebrow: "A COOL LITTLE PLATFORMER",
-        title: "Freeze Fighter",
-        copy: "Freeze every chaser, use them as platforms, and reach the exit before time runs out.",
-        button: "Start game"
-      },
+    function showOverlay(kind) {
+      const messages = {
+        ready: {
+          icon: "❄",
+          eyebrow: "A COOL LITTLE PLATFORMER",
+          title: "Freeze Fighter",
+          copy: "Freeze every chaser, use them as platforms, and reach the exit before time runs out.",
+          button: "Start game"
+        },
 
-      level: {
-        icon: "✦",
-        eyebrow: "LEVEL COMPLETE",
-        title: "Nice and icy!",
-        copy: `You cleared ${level.name}. The next course is waiting.`,
-        button: "Next level"
-      },
+        level: {
+          icon: "✦",
+          eyebrow: "LEVEL COMPLETE",
+          title: "Nice and icy!",
+          copy: `You cleared ${level.name}. The next course is waiting.`,
+          button: "Next level"
+        },
 
-      won: {
-        icon: "🏆",
-        eyebrow: "YOU BEAT THE COLD",
-        title: "Frost-tastic!",
-        copy: `Both levels cleared. Final score: ${String(score).padStart(4, "0")}.`,
-        button: "Play again"
-      },
+        won: {
+          icon: "🏆",
+          eyebrow: "YOU BEAT THE COLD",
+          title: "Frost-tastic!",
+          copy: `Both levels cleared. Final score: ${String(score).padStart(4, "0")}.`,
+          button: "Play again"
+        },
 
-      lost: {
-        icon: "💨",
-        eyebrow: "GAME OVER",
-        title: "The cold got you!",
-        copy: "Avoid the chasers and hazards, freeze every enemy, and keep an eye on the clock.",
-        button: "Try again"
+        lost: {
+          icon: "💨",
+          eyebrow: "GAME OVER",
+          title: "The cold got you!",
+          copy: "Avoid the chasers and hazards, freeze every enemy, and keep an eye on the clock.",
+          button: "Try again"
+        },
+              help: {
+        icon: "🎮",
+        eyebrow: "HOW TO PLAY",
+        title: "Game controls",
+      copy: "← / → or A / D: Move | ↑ / W / Space: Jump | E: Freeze nearby enemies. Freeze every chaser and reach the exit!",
+        button: "Back to game"
       }
-    };
+      };
 
-    const message = messages[kind];
+      const message = messages[kind];
 
-    overlayIcon.textContent = message.icon;
-    overlayEyebrow.textContent = message.eyebrow;
-    overlayTitle.textContent = message.title;
-    overlayCopy.textContent = message.copy;
+      overlayIcon.textContent = message.icon;
+      overlayEyebrow.textContent = message.eyebrow;
+      overlayTitle.textContent = message.title;
+      overlayCopy.textContent = message.copy;
 
-    startButton.innerHTML =
-      `${message.button} <span aria-hidden="true">→</span>`;
+      startButton.innerHTML =
+        `${message.button} <span aria-hidden="true">→</span>`;
 
-    overlay.hidden = false;
-  }
+      overlay.hidden = false;
+    }
 
   function startGame() {
     if (
@@ -835,27 +843,40 @@ startBackgroundMusic();
   }
 
   // BUTTON AND KEYBOARD CONTROLS
+// BUTTON AND KEYBOARD CONTROLS
 
-  startButton.addEventListener("click", startGame);
-  restartButton.addEventListener("click", () => {
-  if (state === "ready") return;
+startButton.addEventListener("click", () => {
+  if (state === "playing" && isPaused) {
+    isPaused = false;
+    pauseButton.textContent = "Pause";
+    overlay.hidden = true;
+    return;
+  }
 
-  state = "ready";
-  stopBackgroundMusic();
   startGame();
 });
-  soundButton.addEventListener("click", () => {
+
+helpButton.addEventListener("click", () => {
+  if (state !== "playing") return;
+
+  isPaused = true;
+  pauseButton.textContent = "Resume";
+
+  showOverlay("help");
+});
+
+soundButton.addEventListener("click", () => {
   soundEnabled = !soundEnabled;
 
   soundButton.textContent = soundEnabled
     ? "Sound: ON"
     : "Sound: OFF";
 });
-  pauseButton.addEventListener("click", () => {
+
+pauseButton.addEventListener("click", () => {
   if (state !== "playing") return;
 
   isPaused = !isPaused;
-
   pauseButton.textContent = isPaused ? "Resume" : "Pause";
 
   if (isPaused) {
@@ -863,23 +884,31 @@ startBackgroundMusic();
   }
 });
 
-  window.addEventListener("keydown", (event) => {
-    const key = event.key.length === 1
-      ? event.key.toLowerCase()
-      : event.key;
+restartButton.addEventListener("click", () => {
+  if (state === "ready") return;
 
-    if (
-      ["ArrowLeft", "ArrowRight", "ArrowUp", " "].includes(key)
-    ) {
-      event.preventDefault();
-    }
+  state = "ready";
+  stopBackgroundMusic();
+  startGame();
+});
+ 
+    window.addEventListener("keydown", (event) => {
+      const key = event.key.length === 1
+        ? event.key.toLowerCase()
+        : event.key;
 
-    keys.add(key);
+      if (
+        ["ArrowLeft", "ArrowRight", "ArrowUp", " "].includes(key)
+      ) {
+        event.preventDefault();
+      }
 
-    if (key === "e") {
-      freezeNearestEnemy();
-    }
-  });
+      keys.add(key);
+
+      if (key === "e") {
+        freezeNearestEnemy();
+      }
+    });
 
   window.addEventListener("keyup", (event) => {
     const key = event.key.length === 1
@@ -896,5 +925,6 @@ startBackgroundMusic();
   makeLevel(0);
   showOverlay("ready");
   draw(performance.now());
+  })();
 
-})();
+
