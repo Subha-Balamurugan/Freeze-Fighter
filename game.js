@@ -58,6 +58,7 @@ function stopBackgroundMusic() {
 }
   const pauseButton = document.getElementById("pause-button");
   const soundButton = document.getElementById("sound-button");
+  const restartButton = document.getElementById("restart-button");
   const overlayIcon = document.getElementById("overlay-icon");
   const overlayEyebrow = document.getElementById("overlay-eyebrow");
   const overlayTitle = document.getElementById("overlay-title");
@@ -836,6 +837,13 @@ startBackgroundMusic();
   // BUTTON AND KEYBOARD CONTROLS
 
   startButton.addEventListener("click", startGame);
+  restartButton.addEventListener("click", () => {
+  if (state === "ready") return;
+
+  state = "ready";
+  stopBackgroundMusic();
+  startGame();
+});
   soundButton.addEventListener("click", () => {
   soundEnabled = !soundEnabled;
 
