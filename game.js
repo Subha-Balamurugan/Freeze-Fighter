@@ -468,6 +468,8 @@ pauseButton.textContent = "Pause";
         finishGame("won");
 
       } else {
+        playSound(900, 0.2, "triangle");
+  playSound(1100, 0.3, "sine");
         state = "level-complete";
         showOverlay("level");
       }
