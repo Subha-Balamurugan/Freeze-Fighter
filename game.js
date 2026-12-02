@@ -310,6 +310,7 @@ pauseButton.textContent = "Pause";
 
     lives -= 1;
     invulnerableTime = 1.5;
+    playSound(180, 0.3, "sawtooth");
 
     // Return the player to the starting position.
     player.x = 46;
